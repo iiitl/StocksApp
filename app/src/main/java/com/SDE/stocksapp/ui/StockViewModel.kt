@@ -17,6 +17,7 @@ import com.SDE.stocksapp.models.Stock
 import com.SDE.stocksapp.models.StockDetailsResponse
 import com.SDE.stocksapp.models.Watchlist
 import com.SDE.stocksapp.models.WatchlistStockCrossRef
+import com.SDE.stocksapp.models.WatchlistWithStock
 import com.SDE.stocksapp.models.WeeklyResponse
 import com.SDE.stocksapp.repository.StockRepository
 import com.SDE.stocksapp.util.Constants
@@ -247,5 +248,8 @@ class StockViewModel(
         } else {
             Log.e("VM", "TS error: ${resp.errorBody()?.string()}")
         }
+    }
+    suspend fun getStockForWatchlistSync(watchlistName: String): List<WatchlistWithStock>{
+        return repository.getStocksForWatchlistSync(watchlistName)
     }
 }

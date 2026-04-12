@@ -24,6 +24,9 @@ class StockRepository(
     fun getStocksForWatchlist(watchlistName: String) =
         db.getStockDao().getStocksForWatchlist(watchlistName)
 
+    suspend fun getStocksForWatchlistSync(watchlistName: String) =
+        db.getStockDao().getStocksForWatchlistSync(watchlistName)
+
     suspend fun deleteWatchlist(watchlist: Watchlist){
         db.getStockDao().deleteWatchlist(watchlist)
         db.getStockDao().deleteWatchlistStocks(watchlist.watchlistName)

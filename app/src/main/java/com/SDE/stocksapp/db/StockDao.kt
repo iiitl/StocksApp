@@ -34,6 +34,10 @@ interface StockDao {
     fun getStocksForWatchlist(watchlistName: String): LiveData<List<WatchlistWithStock>>
 
     @Transaction
+    @Query("SELECT * FROM Watchlist WHERE watchlistName = :watchlistName")
+    suspend fun getStocksForWatchlistSync(watchlistName: String): List<WatchlistWithStock>
+
+    @Transaction
     @Query("SELECT * FROM Watchlist")
     fun getWatchlists(): LiveData<List<Watchlist>>
 

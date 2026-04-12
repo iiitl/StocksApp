@@ -7,7 +7,9 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
+import kotlinx.coroutines.launch
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.SDE.stocksapp.R
@@ -44,18 +46,16 @@ class WatchlistFragment : Fragment(R.layout.fragment_watchlist) {
         }
 
         watchlistAdapter.setOnDeleteClickListener { watchlist, _ ->
+            lifecycleScope.launch {
+                val stocks = viewModel.getStockForWatchlistSync(watchlist.watchlistName)
 
-            val stocks: LiveData<List<WatchlistWithStock>> =
-                viewModel.getStocksForWatchlist(watchlist.watchlistName)
+                viewModel.deleteWatchlist(watchlist)
 
-            viewModel.deleteWatchlist(watchlist)
+                Snackbar.make(view, "Deleted watchlist", Snackbar.LENGTH_LONG).apply {
+                    setAction("Undo") {
+                        viewModel.saveWatchlist(watchlist.watchlistName)
 
-            Snackbar.make(view, "Deleted watchlist", Snackbar.LENGTH_LONG).apply {
-                setAction("Undo") {
-                    viewModel.saveWatchlist(watchlist.watchlistName)
-
-                    stocks.observe(viewLifecycleOwner, Observer { list ->
-                        list.forEach { item ->
+                        stocks.forEach { item ->
                             item.stocks.forEach { stock ->
                                 viewModel.saveStockIntoWatchlists(
                                     stock,
@@ -63,9 +63,9 @@ class WatchlistFragment : Fragment(R.layout.fragment_watchlist) {
                                 )
                             }
                         }
-                    })
+                    }
+                    show()
                 }
-                show()
             }
         }
 
@@ -89,17 +89,16 @@ class WatchlistFragment : Fragment(R.layout.fragment_watchlist) {
                 val position = viewHolder.adapterPosition
                 val watchlist = watchlistAdapter.differ.currentList[position]
 
-                val stocks: LiveData<List<WatchlistWithStock>> =
-                    viewModel.getStocksForWatchlist(watchlist.watchlistName)
+                lifecycleScope.launch {
+                    val stocks = viewModel.getStockForWatchlistSync(watchlist.watchlistName)
 
-                viewModel.deleteWatchlist(watchlist)
+                    viewModel.deleteWatchlist(watchlist)
 
-                Snackbar.make(view, "Deleted watchlist", Snackbar.LENGTH_LONG).apply {
-                    setAction("Undo") {
-                        viewModel.saveWatchlist(watchlist.watchlistName)
+                    Snackbar.make(view, "Deleted watchlist", Snackbar.LENGTH_LONG).apply {
+                        setAction("Undo") {
+                            viewModel.saveWatchlist(watchlist.watchlistName)
 
-                        stocks.observe(viewLifecycleOwner, Observer { list ->
-                            list.forEach { item ->
+                            stocks.forEach { item ->
                                 item.stocks.forEach { stock ->
                                     viewModel.saveStockIntoWatchlists(
                                         stock,
@@ -107,9 +106,9 @@ class WatchlistFragment : Fragment(R.layout.fragment_watchlist) {
                                     )
                                 }
                             }
-                        })
+                        }
+                        show()
                     }
-                    show()
                 }
             }
         }
