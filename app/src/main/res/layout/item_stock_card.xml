@@ -22,8 +22,10 @@
             android:layout_height="28dp"
             android:src="@drawable/delete_24dp_e3e3e3_fill0_wght400_grad0_opsz24"
             android:background="@android:color/transparent"
+            app:tint="@color/on_surface_variant"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/mcvStockIcon"
@@ -84,6 +86,7 @@
             android:layout_height="wrap_content"
             android:gravity="end"
             android:orientation="vertical"
+            android:layout_marginEnd="8dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btnDeleteStock"
             app:layout_constraintTop_toTopOf="parent">
